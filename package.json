@@ -1,0 +1,26 @@
+{
+  "name": "sanavide-agency",
+  "version": "1.0.0",
+  "description": "Sanavide software development agency website with Next.js frontend and Django backend",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && source venv/bin/activate && python manage.py runserver",
+    "build": "cd frontend && npm run build",
+    "start": "cd frontend && npm start",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "setup": "npm run install:all && cd backend && python manage.py migrate && python manage.py seed_data"
+  },
+  "keywords": [
+    "nextjs",
+    "django",
+    "software-development",
+    "agency",
+    "portfolio"
+  ],
+  "author": "Sanavide",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
