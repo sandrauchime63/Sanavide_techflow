@@ -17,6 +17,13 @@ from .serializers import (
     NewsletterSubscriptionSerializer, CompanyInfoSerializer
 )
 
+import os
+import numpy as np
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from keras.models import load_model
+from keras.preprocessing.image import load_img, img_to_array
+from django.core.files.storage import default_storage
 
 class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Category.objects.all()
@@ -309,3 +316,51 @@ class CompanyInfoViewSet(viewsets.ReadOnlyModelViewSet):
             serializer = self.get_serializer(company_info)
             return Response(serializer.data)
         return Response({})
+    
+
+# Load ML model once
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(BASE_DIR, "machine_learning", "download_data.h5")
+
+# Load the trained ML model once when server starts
+model = load_model(MODEL_PATH)
+
+# Define your class names (same order as training labels)
+CLASS_NAMES = ["button", "field", "heading", "iframe", "image", "label", "link", "text"]
+
+# ----------------------------
+# Prediction endpoint
+# ----------------------------
+@csrf_exempt
+def predict(request):
+    if request.method == "POST" and request.FILES.get("file"):
+        try:
+            # Load uploaded image
+            image_file = request.FILES["file"]
+            img_path = os.path.join(BASE_DIR, "tmp_upload.jpg")
+            with open(img_path, "wb+") as f:
+                for chunk in image_file.chunks():
+                    f.write(chunk)
+
+            # Preprocess image
+            img = load_img(img_path, target_size=(160, 160))  # match training size
+            img_array = img_to_array(img) / 255.0
+            img_array = np.expand_dims(img_array, axis=0)
+
+            # Predict
+            predictions = model.predict(img_array)
+            predicted_index = np.argmax(predictions[0])
+            predicted_class = CLASS_NAMES[predicted_index]
+            confidence = float(np.max(predictions[0]))
+
+            # Return JSON response
+            return JsonResponse({
+                "predicted_class": predicted_class,
+                "confidence": confidence
+            })
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)}, status=500)
+
+    return JsonResponse({"error": "No file uploaded"}, status=400)

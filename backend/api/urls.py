@@ -6,6 +6,7 @@ from .views import (
     ResourceViewSet, ContactSubmissionViewSet, NewsletterSubscriptionViewSet,
     CompanyInfoViewSet
 )
+from .views import home, predict
 
 router = DefaultRouter()
 router.register(r'categories', CategoryViewSet)
@@ -22,4 +23,9 @@ router.register(r'company', CompanyInfoViewSet)
 
 urlpatterns = [
     path('api/', include(router.urls)),
+    path("", home, name="home"),
+    path("predict/", predict, name="predict"),
 ]
+
+
+

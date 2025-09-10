@@ -85,3 +85,6 @@ class CompanyInfoSerializer(serializers.ModelSerializer):
     class Meta:
         model = CompanyInfo
         fields = '__all__'
+
+
+

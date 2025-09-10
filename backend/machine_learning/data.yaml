@@ -1,0 +1,13 @@
+path:  /Users/Sandras/.cache/kagglehub/datasets/pooriamst/website-screenshots/versions/1  # adjust to your extracted dataset path
+train: images/train
+val: images/valid
+test: images/test
+
+names:
+  0: button
+  1: heading
+  2: link
+  3: label
+  4: text
+  5: image
+  6: iframe

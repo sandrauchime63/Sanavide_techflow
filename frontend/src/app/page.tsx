@@ -18,6 +18,7 @@ import ServicesPreview from '@/components/sections/ServicesPreview';
 import FeaturedPortfolio from '@/components/sections/FeaturedPortfolio';
 import BlogHighlights from '@/components/sections/BlogHighlights';
 import CallToAction from '@/components/sections/CallToAction';
+import UploadScreenshot from '@/components/sections/UploadScreenshot';
 
 export default function HomePage() {
   return (
@@ -36,6 +37,8 @@ export default function HomePage() {
 
       {/* Call to Action */}
       <CallToAction />
+      <h1>Sanavide – UI Component Detector</h1>
+      <UploadScreenshot />
     </div>
   );
 }
